@@ -1,0 +1,17 @@
+# ===== IDE =====
+.idea/
+*.iml
+*.user
+*.workspace
+
+# ===== 构建产物 =====
+cmake-build-*/
+build*/
+out/
+
+# ===== 分发打包 =====
+dist/
+
+# ===== 系统文件 =====
+Thumbs.db
+Desktop.ini
