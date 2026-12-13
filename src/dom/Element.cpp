@@ -1,7 +1,3 @@
-//
-// Created by Administrator on 2026/12/12.
-//
-
 #include <utility>
 
 #include "../../include/sdlogic/dom/Element.h"

@@ -1,7 +1,3 @@
-//
-// Created by Administrator on 2026/12/12.
-//
-
 #ifndef SDLOGIC_ELEMENT_H
 #define SDLOGIC_ELEMENT_H
 

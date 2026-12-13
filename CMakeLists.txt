@@ -14,6 +14,7 @@ add_library(sdlogic SHARED
         include/sdlogic/api/types.h
         src/dom/Element.cpp
         include/sdlogic/dom/Element.h
+        include/sdlogic/dom/ElementFwd.h
 )
 
 target_include_directories(sdlogic PUBLIC "${CMAKE_SOURCE_DIR}/include")

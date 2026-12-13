@@ -1,11 +1,7 @@
-//
-// Created by Administrator on 2026/12/2.
-//
-
 #ifndef SDLOGIC_EXPORT_H
 #define SDLOGIC_EXPORT_H
 
-// 版本号占位（M8 发布时启用完整版本管理）
+// 版本号占位
 #define SDLOGIC_VERSION_MAJOR 0
 #define SDLOGIC_VERSION_MINOR 1
 #define SDLOGIC_VERSION_PATCH 0

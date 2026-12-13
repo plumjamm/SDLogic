@@ -1,7 +1,3 @@
-//
-// Created by Administrator on 2026/12/2.
-//
-
 #ifndef SDLOGIC_TYPES_H
 #define SDLOGIC_TYPES_H
 

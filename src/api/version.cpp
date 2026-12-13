@@ -1,7 +1,3 @@
-//
-// Created by Administrator on 2026/12/2.
-//
-
 #include <sdlogic/api/version.h>
 
 // 将版本号宏拼接为字符串字面量，保证版本号单一来源
