@@ -26,16 +26,16 @@ namespace sdlogic {
             Element(Element&&) = default;
 
             //访问器
-            [[nodiscard]] const std::string& name() const;
-            [[nodiscard]] const std::string& id() const;
-            [[nodiscard]] const std::string& text() const;
+            [[nodiscard]] const std::string& getName() const;
+            [[nodiscard]] const std::string& getId() const;
+            [[nodiscard]] const std::string& getText() const;
             void id(std::string id);
             void text(std::string text);
 
             //父节点与子节点的访问器
-            [[nodiscard]] Element* parent() const;
+            [[nodiscard]] Element* getParent() const;
             void parent(Element* parent);
-            [[nodiscard]] const std::vector<std::unique_ptr<Element>>& children() const;
+            [[nodiscard]] const std::vector<std::unique_ptr<Element>>& getChildren() const;
             //操作子节点
             /**
              * 合并child节点 使其为当前节点的子节点
@@ -45,7 +45,7 @@ namespace sdlogic {
             /**
              * @return 当前节点的子节点数量
              */
-            [[nodiscard]] std::size_t childCount() const;
+            [[nodiscard]] std::size_t getChildCount() const;
             /**
              * @return 查看是否有子节点
              */

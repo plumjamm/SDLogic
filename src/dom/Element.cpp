@@ -24,15 +24,15 @@ void sdlogic::Element::parent(Element *parent) {
     m_parent = parent;
 }
 
-const std::string & sdlogic::Element::name() const {
+const std::string & sdlogic::Element::getName() const {
     return m_name;
 }
 
-const std::string & sdlogic::Element::id() const {
+const std::string & sdlogic::Element::getId() const {
     return m_id;
 }
 
-const std::string & sdlogic::Element::text() const {
+const std::string & sdlogic::Element::getText() const {
     return m_text;
 }
 
@@ -44,11 +44,11 @@ void sdlogic::Element::text(std::string text) {
     m_text = std::move(text);
 }
 
-sdlogic::Element * sdlogic::Element::parent() const {
+sdlogic::Element * sdlogic::Element::getParent() const {
     return m_parent;
 }
 
-const std::vector<std::unique_ptr<sdlogic::Element>> & sdlogic::Element::children() const {
+const std::vector<std::unique_ptr<sdlogic::Element>> & sdlogic::Element::getChildren() const {
     return m_children;
 }
 
@@ -58,7 +58,7 @@ void sdlogic::Element::appendChild(std::unique_ptr<Element> child) {
     m_children.emplace_back(std::move(child));
 }
 
-std::size_t sdlogic::Element::childCount() const {
+std::size_t sdlogic::Element::getChildCount() const {
     return m_children.size();
 }
 
@@ -68,7 +68,7 @@ bool sdlogic::Element::hasChild() const {
 
 std::unique_ptr<sdlogic::Element> sdlogic::Element::removeChild(std::string_view key) {
     for (auto it = m_children.begin(); it != m_children.end(); ++it) {
-        if ((*it)->id() == key || (*it)->name() == key) {
+        if ((*it)->getId() == key || (*it)->getName() == key) {
             std::unique_ptr<Element> removed = std::move(*it);
             m_children.erase(it);
             removed->parent(nullptr);

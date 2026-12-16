@@ -15,6 +15,14 @@ add_library(sdlogic SHARED
         src/dom/Element.cpp
         include/sdlogic/dom/Element.h
         include/sdlogic/dom/ElementFwd.h
+        include/sdlogic/css/Selector.h
+        include/sdlogic/css/PropertyValue.h
+        include/sdlogic/css/Rule.h
+        include/sdlogic/css/Parser.h
+        src/css/Parser.cpp
+        src/css/PropertyValue.cpp
+        src/css/Rule.cpp
+        src/css/Selector.cpp
 )
 
 target_include_directories(sdlogic PUBLIC "${CMAKE_SOURCE_DIR}/include")
@@ -30,7 +38,8 @@ target_link_libraries(sdlogic_demo PRIVATE sdlogic)
 
 # ==================== 测试可执行 ====================
 add_executable(sdlogic_test
-        tests/test_main.cpp)
+        tests/test_main.cpp
+)
 target_link_libraries(sdlogic_test PRIVATE sdlogic)
 
 # ==================== 运行时 DLL 自动拷贝 ====================

@@ -114,22 +114,22 @@ std::unique_ptr<Element> makeTree() {
 
 void testElementBasic() {
     Element e("div");
-    CHECK(e.name() == "div");
-    CHECK(e.id().empty());
-    CHECK(e.parent() == nullptr);
+    CHECK(e.getName() == "div");
+    CHECK(e.getId().empty());
+    CHECK(e.getParent() == nullptr);
     CHECK(!e.hasChild());
-    CHECK(e.childCount() == 0);
+    CHECK(e.getChildCount() == 0);
 }
 
 void testAppendAndTraverse() {
     auto root = makeTree();
     CHECK(root->hasChild());
-    CHECK(root->childCount() == 2);
+    CHECK(root->getChildCount() == 2);
     // 子>父观察链
-    CHECK(root->children()[0]->parent() == root.get());
+    CHECK(root->getChildren()[0]->getParent() == root.get());
     // 所有权转移：root 独占子树；child1 有一个孙节点
-    CHECK(root->children()[0]->hasChild());
-    CHECK(root->children()[0]->childCount() == 1);
+    CHECK(root->getChildren()[0]->hasChild());
+    CHECK(root->getChildren()[0]->getChildCount() == 1);
 }
 
 void testFind() {
@@ -137,10 +137,10 @@ void testFind() {
 
     // 非 const 查找（返回 Element*）
     CHECK(root->findByName("root") == root.get());
-    CHECK(root->findByName("child1") == root->children()[0].get());
+    CHECK(root->findByName("child1") == root->getChildren()[0].get());
     CHECK(root->findByName("grand") != nullptr);
-    CHECK(root->findByName("grand")->parent()->name() == "child1");
-    CHECK(root->findByName("child2")->id() == "c2");
+    CHECK(root->findByName("grand")->getParent()->getName() == "child1");
+    CHECK(root->findByName("child2")->getId() == "c2");
     CHECK(root->findByName("nope") == nullptr);
 
     // const 查找（返回 const Element*）
@@ -150,7 +150,7 @@ void testFind() {
 
     // id 查找
     CHECK(root->findById("r0") == root.get());
-    CHECK(root->findById("g1")->name() == "grand");
+    CHECK(root->findById("g1")->getName() == "grand");
     CHECK(root->findById("nope") == nullptr);
 }
 
@@ -158,24 +158,24 @@ void testSetIdText() {
     Element e("div");
     e.id("my-id");
     e.text("hello");
-    CHECK(e.id() == "my-id");
-    CHECK(e.text() == "hello");
+    CHECK(e.getId() == "my-id");
+    CHECK(e.getText() == "hello");
 }
 
 void testRemoveChild() {
     auto root = makeTree();
-    CHECK(root->childCount() == 2);
+    CHECK(root->getChildCount() == 2);
 
     auto removed = root->removeChild("c2"); // 按 id 移除 child2
     CHECK(removed != nullptr);
-    CHECK(removed->id() == "c2");
-    CHECK(removed->parent() == nullptr);   // 已解除父关联
-    CHECK(root->childCount() == 1);
+    CHECK(removed->getId() == "c2");
+    CHECK(removed->getParent() == nullptr);   // 已解除父关联
+    CHECK(root->getChildCount() == 1);
 
     // 再移除同 key → 找不到
     CHECK(root->removeChild("c2") == nullptr);
     // 移除后该节点由调用者持有，可继续使用
-    CHECK(removed->name() == "child2");
+    CHECK(removed->getName() == "child2");
 }
 
 // 生命周期：根销毁后子树随 之析构（所有权闭环）。
